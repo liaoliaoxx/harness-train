@@ -1,0 +1,16 @@
+{
+  "permission": {
+    "*": "allow"
+  },
+  "plugins": [],
+  "retry": {
+    "mode": "inherit-opencode-default"
+  },
+  "routing": {
+    "mode": "single-model"
+  },
+  "validation": {
+    "mode": "benchmark-adapter-only"
+  },
+  "configOverrides": {}
+}

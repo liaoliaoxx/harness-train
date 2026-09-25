@@ -1,0 +1,16 @@
+{
+  "mode": "inherit-codex-default",
+  "customPrompt": null,
+  "appendSystemPrompt": null,
+  "promptGuidelines": [],
+  "contextTemplates": [],
+  "inheritAgentsMd": true,
+  "contextSources": [
+    "base-instructions",
+    "developer-instructions",
+    "user-instructions",
+    "agents-md",
+    "environment-context",
+    "collaboration-mode"
+  ]
+}

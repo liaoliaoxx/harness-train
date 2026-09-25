@@ -1,0 +1,28 @@
+{
+  "extends": "docvqa-v1-sft-correct-success-only.json",
+  "experimentId": "docvqa-v1-sft-no-trace",
+  "outputRoot": "outputs/harness-sft-rl-v3-docvqa/sft-no-trace",
+  "sftSupervision": {
+    "condition": "no_trace",
+    "positiveOnly": true,
+    "trainingExampleCount": 60,
+    "seed": 20260916
+  },
+  "learningCurvePolicy": {
+    "method": "sft_only",
+    "metric": "hardSuccessRate",
+    "thresholdQ": 0.5,
+    "thresholdFrozenBeforeDownstreamTraining": true,
+    "includeTraining": true
+  },
+  "rewardPolicy": {
+    "sft": "success_first_lexicographic",
+    "sftSuccessNonRegression": false
+  },
+  "training": {
+    "searchPolicy": "docvqa-no-trace-success-first-v1",
+    "acceptanceRule": {
+      "sft_only": "maximize (hardSuccessRate, meanAccuracy) without teacher traces or NED"
+    }
+  }
+}

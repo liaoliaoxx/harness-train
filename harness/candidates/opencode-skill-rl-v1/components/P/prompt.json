@@ -1,0 +1,9 @@
+{
+  "mode": "inherit-opencode-default",
+  "customPrompt": null,
+  "appendSystemPrompt": null,
+  "promptGuidelines": [],
+  "contextTemplates": [],
+  "instructionFiles": [],
+  "inheritProjectInstructions": true
+}

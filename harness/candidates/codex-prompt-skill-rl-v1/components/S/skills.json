@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "skillPaths": [
+    "skills/trainable-skill/SKILL.md"
+  ],
+  "includeDefaultCodexSkills": false,
+  "discoveryMode": "codex-default"
+}

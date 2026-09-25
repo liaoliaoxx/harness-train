@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "skillPaths": [
+    "skills/trainable-skill/SKILL.md"
+  ],
+  "skillUrls": [],
+  "includeDiscoveredOpenCodeSkills": false
+}

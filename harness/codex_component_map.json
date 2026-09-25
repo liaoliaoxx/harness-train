@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "codexSource": {
+    "path": "codex",
+    "packageVersion": "source-main",
+    "revision": "7275afc5c7fd2c01e0a3442ead09f44bad52422a"
+  },
+  "components": {
+    "P": {
+      "name": "prompt",
+      "definition": "Base, developer, user, AGENTS.md, environment, and runtime context instructions visible to the model.",
+      "codexPaths": [
+        "codex/codex-rs/core/src/context",
+        "codex/codex-rs/core/templates/model_instructions",
+        "codex/codex-rs/core/src/agents_md.rs",
+        "codex/codex-rs/prompts"
+      ],
+      "codexInterfaces": [
+        "base_instructions",
+        "developer_instructions",
+        "user_instructions",
+        "AGENTS.md world state",
+        "environment_context"
+      ]
+    },
+    "S": {
+      "name": "skill",
+      "definition": "Reusable procedural knowledge loaded from SKILL.md files and their referenced resources.",
+      "codexPaths": [
+        "codex/codex-rs/skills/src",
+        "codex/codex-rs/core/src/skills.rs",
+        "codex/codex-rs/ext/skills/src"
+      ],
+      "codexInterfaces": [
+        "skill discovery",
+        "skill metadata injection",
+        "SKILL.md loading"
+      ]
+    },
+    "T": {
+      "name": "tool",
+      "definition": "Tool availability, descriptions, schemas, handlers, runtimes, and MCP or dynamic tool registration.",
+      "codexPaths": [
+        "codex/codex-rs/core/src/tools/registry.rs",
+        "codex/codex-rs/core/src/tools/router.rs",
+        "codex/codex-rs/core/src/tools/handlers",
+        "codex/codex-rs/core/src/tools/runtimes"
+      ],
+      "codexInterfaces": [
+        "ToolRegistry",
+        "ToolRouter",
+        "tool handlers",
+        "MCP and dynamic tools"
+      ]
+    },
+    "W": {
+      "name": "middleware",
+      "definition": "Approval, sandbox, validation, retry, routing, hooks, guardian, and execution-policy behavior around calls.",
+      "codexPaths": [
+        "codex/codex-rs/core/src/tools/approvals.rs",
+        "codex/codex-rs/core/src/tools/sandboxing.rs",
+        "codex/codex-rs/hooks",
+        "codex/codex-rs/execpolicy",
+        "codex/codex-rs/config/src/hook_config.rs"
+      ],
+      "codexInterfaces": [
+        "approval policy",
+        "sandbox policy",
+        "hook events",
+        "retry and escalation",
+        "model routing"
+      ]
+    },
+    "L": {
+      "name": "loop",
+      "definition": "Thread and turn lifecycle, context compaction, stopping, parallel tool execution, and multi-agent orchestration.",
+      "codexPaths": [
+        "codex/codex-rs/core/src/codex_thread.rs",
+        "codex/codex-rs/core/src/agent",
+        "codex/codex-rs/core/src/context_manager",
+        "codex/codex-rs/core/src/compact.rs",
+        "codex/codex-rs/core/src/tools/handlers/multi_agents.rs"
+      ],
+      "codexInterfaces": [
+        "CodexThread",
+        "turn lifecycle",
+        "context compaction",
+        "parallel tool calls",
+        "multi-agent control"
+      ]
+    }
+  },
+  "ownershipRules": [
+    "Natural-language instructions always visible to the model belong to P; reusable task procedures loaded on demand belong to S.",
+    "A tool's schema and implementation belong to T; policy that blocks, rewrites, retries, validates, or routes calls belongs to W.",
+    "Thread and turn ordering, stopping, context lifecycle, tool-call scheduling, and sub-agent orchestration belong to L.",
+    "Each changed artifact has one primary component owner, even when its effects cross component boundaries.",
+    "Cross-component patches are permitted only when every touched component is listed in allowedMutations."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "implementation": "codex-thread-turn-loop",
+  "toolExecution": "inherit-codex-default",
+  "maxTurns": null,
+  "stopPolicy": "codex-default",
+  "compaction": {
+    "mode": "inherit-codex-default"
+  },
+  "multiAgent": {
+    "enabled": false,
+    "version": "inherit-codex-default",
+    "controller": null,
+    "maxAgents": null
+  }
+}

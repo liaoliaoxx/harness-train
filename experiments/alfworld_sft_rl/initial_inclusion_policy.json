@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "includedRunIds": [
+    20260922
+  ],
+  "excludedRunIds": [
+    20260923,
+    20260924
+  ],
+  "policy": "Only run_id 20260922 is included in ALFWorld tables, figures, checkpoint selection, and downstream training. Partial artifacts from excluded run IDs are retained for audit only."
+}

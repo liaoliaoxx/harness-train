@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "skillPaths": [
+    "skills/trainable-skill/SKILL.md"
+  ],
+  "includeDefaultPiSkills": false
+}

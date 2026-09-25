@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "opencodeSource": {
+    "path": "opencode",
+    "packageVersion": "1.18.31",
+    "revision": "1364769e516289bcd805dd813c36e68391858ab9"
+  },
+  "components": {
+    "P": {
+      "name": "prompt",
+      "definition": "Provider system prompts, configured instruction files, project instructions, reminders, and task context.",
+      "opencodePaths": [
+        "opencode/packages/opencode/src/session/system.ts",
+        "opencode/packages/opencode/src/session/instruction.ts",
+        "opencode/packages/opencode/src/session/prompt",
+        "opencode/packages/opencode/src/session/reminders.ts"
+      ],
+      "opencodeInterfaces": ["Config.instructions", "Agent.prompt", "Instruction.Service", "SystemPrompt.Service"]
+    },
+    "S": {
+      "name": "skill",
+      "definition": "Reusable SKILL.md procedures discovered from configured, global, and project skill roots.",
+      "opencodePaths": [
+        "opencode/packages/opencode/src/skill/index.ts",
+        "opencode/packages/opencode/src/skill/discovery.ts",
+        "opencode/packages/opencode/src/tool/skill.ts"
+      ],
+      "opencodeInterfaces": ["Config.skills.paths", "Config.skills.urls", "Skill.Service", "skill tool"]
+    },
+    "T": {
+      "name": "tool",
+      "definition": "Built-in and custom tool registration, descriptions, schemas, execution, MCP tools, and tool enablement.",
+      "opencodePaths": [
+        "opencode/packages/opencode/src/tool/registry.ts",
+        "opencode/packages/opencode/src/tool/tool.ts",
+        "opencode/packages/opencode/src/session/tools.ts",
+        "opencode/packages/opencode/src/mcp/index.ts"
+      ],
+      "opencodeInterfaces": ["Config.tools", "Config.mcp", "ToolRegistry", "custom tool modules"]
+    },
+    "W": {
+      "name": "middleware",
+      "definition": "Permissions, plugin hooks, validation, retry behavior, routing, and pre/post tool-call interception.",
+      "opencodePaths": [
+        "opencode/packages/opencode/src/permission/index.ts",
+        "opencode/packages/opencode/src/plugin/index.ts",
+        "opencode/packages/opencode/src/session/retry.ts",
+        "opencode/packages/opencode/src/session/processor.ts"
+      ],
+      "opencodeInterfaces": ["Config.permission", "Config.plugin", "Plugin hooks", "SessionRetry.policy"]
+    },
+    "L": {
+      "name": "loop",
+      "definition": "Session execution, provider-turn processing, stopping, compaction, task delegation, and subagent depth.",
+      "opencodePaths": [
+        "opencode/packages/opencode/src/session/prompt.ts",
+        "opencode/packages/opencode/src/session/processor.ts",
+        "opencode/packages/opencode/src/session/run-state.ts",
+        "opencode/packages/opencode/src/session/compaction.ts",
+        "opencode/packages/opencode/src/agent/agent.ts"
+      ],
+      "opencodeInterfaces": ["Config.agent", "Config.default_agent", "Config.subagent_depth", "Config.compaction"]
+    }
+  },
+  "ownershipRules": [
+    "Always-visible or task-context instructions belong to P; reusable procedures loaded through the skill system belong to S.",
+    "Tool schemas, implementations, enablement, and MCP registration belong to T; permissions and hook interception belong to W.",
+    "Session scheduling, stop limits, compaction, and delegation topology belong to L.",
+    "Plugins are assigned by primary effect: tool-producing plugins to T and policy/interception plugins to W.",
+    "Cross-component patches require every touched component in allowedMutations."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "approvalPolicy": "inherit-codex-default",
+  "sandboxPolicy": "inherit-codex-default",
+  "hooks": {
+    "sessionStart": [],
+    "userPromptSubmit": [],
+    "preToolUse": [],
+    "postToolUse": [],
+    "preCompact": [],
+    "postCompact": [],
+    "stop": []
+  },
+  "retry": {
+    "mode": "inherit-codex-default"
+  },
+  "routing": {
+    "mode": "single-model"
+  },
+  "validation": {
+    "mode": "benchmark-adapter-only"
+  },
+  "guardian": {
+    "mode": "inherit-codex-default"
+  }
+}

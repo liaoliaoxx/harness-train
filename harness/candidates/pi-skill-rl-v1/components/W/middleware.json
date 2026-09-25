@@ -1,0 +1,22 @@
+{
+  "extensions": [],
+  "hooks": {
+    "beforeAgentStart": [],
+    "transformContext": [],
+    "beforeToolCall": [],
+    "afterToolCall": [],
+    "shouldStopAfterTurn": []
+  },
+  "retry": {
+    "enabled": true,
+    "maxRetries": 3,
+    "baseDelayMs": 1000,
+    "maxAgentDelayMs": "inherit-pi-default"
+  },
+  "routing": {
+    "mode": "single-model"
+  },
+  "validation": {
+    "mode": "benchmark-adapter-only"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "benchmark": "ALFWorld TextWorld",
+  "counts": {
+    "final_valid_seen": 140,
+    "final_valid_unseen": 134,
+    "internal_holdout": 20,
+    "online_selection": 40,
+    "patch_development": 60
+  },
+  "files": {
+    "final_valid_seen": "final_valid_seen.json",
+    "final_valid_unseen": "final_valid_unseen.json",
+    "internal_holdout": "internal_holdout.json",
+    "online_selection": "online_selection.json",
+    "patch_development": "patch_development.json"
+  },
+  "generatedOn": "2026-09-22",
+  "protocol": "harness-training-alfworld-v1",
+  "rules": [
+    "Patch-development contains 60 games sampled from official train.",
+    "Patch-development uses at most one trial from each parent scenario directory.",
+    "Online selection contains 40 games sampled from official valid_train.",
+    "Internal holdout contains 20 additional valid_train games disjoint from online selection.",
+    "Sampling is proportional by the six executable ALFWorld TextWorld task types and greedily increases floor-plan, object-target, and oracle-plan-length diversity.",
+    "The pick_and_place_with_movable_recep directories are not sampled because this release provides no executable game.tw-pddl files for that task type.",
+    "Official valid_seen and valid_unseen are preserved in full and must not be used for training or harness selection.",
+    "All methods and ablations must reuse these exact IDs; regenerate only with the same script and seed."
+  ],
+  "schemaVersion": 1,
+  "seed": 20260922,
+  "sha256": {
+    "final_valid_seen": "1c5acc8ddd0f76497946a14c1010e551d3d51d5c8be8e65e2c5778b4a019fb58",
+    "final_valid_unseen": "84a0894cf1a853d1ec86987f073bb17fef273f547f2f01489012f0a66dc1a173",
+    "internal_holdout": "33623d313292a87b030ed8675348c7440781a48e1e8fb672cc7fbcd742e54ecc",
+    "online_selection": "250bc4abf95a26ec2e3fcd77abb274ece71702b12e454bf3cffb558a520460a1",
+    "patch_development": "b7b1a74abf462a4d1f9fc20750bbddc9b8082c572cb88d3afb56d355e75dc317"
+  },
+  "sourceCounts": {
+    "train": 3553,
+    "valid_seen": 140,
+    "valid_train": 200,
+    "valid_unseen": 134
+  },
+  "sourceRoot": "datasets/ALFWorld-data/json_2.1.1",
+  "taskTypeCounts": {
+    "final_valid_seen": {
+      "look_at_obj_in_light": 13,
+      "pick_and_place_simple": 35,
+      "pick_clean_then_place_in_recep": 27,
+      "pick_cool_then_place_in_recep": 25,
+      "pick_heat_then_place_in_recep": 16,
+      "pick_two_obj_and_place": 24
+    },
+    "final_valid_unseen": {
+      "look_at_obj_in_light": 18,
+      "pick_and_place_simple": 24,
+      "pick_clean_then_place_in_recep": 31,
+      "pick_cool_then_place_in_recep": 21,
+      "pick_heat_then_place_in_recep": 23,
+      "pick_two_obj_and_place": 17
+    },
+    "internal_holdout": {
+      "look_at_obj_in_light": 2,
+      "pick_and_place_simple": 4,
+      "pick_clean_then_place_in_recep": 4,
+      "pick_cool_then_place_in_recep": 3,
+      "pick_heat_then_place_in_recep": 3,
+      "pick_two_obj_and_place": 4
+    },
+    "online_selection": {
+      "look_at_obj_in_light": 4,
+      "pick_and_place_simple": 9,
+      "pick_clean_then_place_in_recep": 7,
+      "pick_cool_then_place_in_recep": 6,
+      "pick_heat_then_place_in_recep": 5,
+      "pick_two_obj_and_place": 9
+    },
+    "patch_development": {
+      "look_at_obj_in_light": 5,
+      "pick_and_place_simple": 13,
+      "pick_clean_then_place_in_recep": 11,
+      "pick_cool_then_place_in_recep": 9,
+      "pick_heat_then_place_in_recep": 8,
+      "pick_two_obj_and_place": 14
+    }
+  }
+}

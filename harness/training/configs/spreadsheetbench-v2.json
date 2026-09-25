@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "experimentId": "spreadsheetbench-harness-training-v2",
+  "outputRoot": "outputs/harness-sft-rl-v2",
+  "dataset": {
+    "publicRoot": "datasets/prepared/spreadsheetbench/public",
+    "assetRoot": "datasets/prepared/spreadsheetbench/assets",
+    "evaluatorCases": "datasets/evaluators/spreadsheetbench/evaluator-cases.json",
+    "evaluatorRoot": "datasets/evaluators/spreadsheetbench",
+    "splitRoot": "datasets/splits/spreadsheetbench"
+  },
+  "splitProtocol": {
+    "sourceSplits": ["train", "validation"],
+    "splitSeed": 42,
+    "patchDevelopmentCount": 60,
+    "onlineSelectionCount": 40,
+    "internalHoldoutCount": 20,
+    "selectionFoldCount": 5,
+    "selectionFoldSeed": 43
+  },
+  "models": {
+    "actor": {
+      "provider": "qwen-local",
+      "model": "Qwen3.6-35B-A3B",
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "apiKey": "local"
+    },
+    "teacher": {
+      "provider": "jd-gateway",
+      "model": "GPT-5.5-joybuilder",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    },
+    "modifier": {
+      "provider": "jd-gateway",
+      "model": "GPT-5.5-joybuilder",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    }
+  },
+  "training": {
+    "batchSize": 6,
+    "iterations": 10,
+    "candidatesPerIteration": 5,
+    "prefilterTopK": 2,
+    "maxActorTurns": 30,
+    "actorConcurrency": 1,
+    "teacherAttempts": 3,
+    "modifierAttempts": 3,
+    "allowedComponents": ["P", "S", "T", "W", "L"],
+    "stagedSkillIterations": 5,
+    "searchPolicy": "component-conditioned-search-v1",
+    "acceptanceRule": {
+      "sft_only": "best child meanNed < parent meanNed",
+      "rl": "best child meanAccuracy > parent meanAccuracy"
+    }
+  }
+}

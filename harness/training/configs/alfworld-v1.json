@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "alfworld-textworld-v1",
+  "runId": 20260922,
+  "outputRoot": "outputs/harness-sft-rl-v3-alfworld",
+  "models": {
+    "actor": {
+      "provider": "qwen-local",
+      "model": "Qwen3.6-35B-A3B",
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "apiKey": "local"
+    },
+    "teacher": {
+      "provider": "jd-gateway",
+      "model": "GPT-5.5-joybuilder",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    },
+    "modifier": {
+      "provider": "jd-gateway",
+      "model": "GPT-5.5-joybuilder",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    }
+  },
+  "teacherPolicy": {
+    "uniformTaskBudget": 10,
+    "sthtTaskBudget": 10,
+    "attemptsPerTask": 3,
+    "teacherConcurrency": 2,
+    "environmentRevision": "alfworld-textworld-1.7.0-bridge-v2"
+  },
+  "probePolicy": {
+    "candidateComponents": ["P", "S", "T", "W", "L"],
+    "initialWaitSeconds": 60,
+    "initialWaitTimeoutSeconds": 86400,
+    "episodeConcurrency": 1
+  },
+  "table10Training": {
+    "iterations": {
+      "sft": 1,
+      "rl": 10,
+      "skillgrad": 10,
+      "autosaddler": 10
+    },
+    "candidatesPerIteration": {
+      "sft": 5,
+      "rl": 5,
+      "skillgrad": 5,
+      "autosaddler": 5
+    },
+    "developmentBatchSize": 6,
+    "selectionTaskCount": 10,
+    "diagnosisEvidenceCount": 6,
+    "actorConcurrency": 2,
+    "acceptanceRule": "maximize success rate, then minimize mean environment steps on the fixed online-selection subset",
+    "evaluationCache": "shared by harness, candidate content digest, split, task, actor model, and evaluator revision"
+  },
+  "qwenTeacher": {
+    "enabled": false,
+    "intendedModel": "Qwen3.5-122B-A10B",
+    "reason": "Disabled by user request; do not substitute OxygenLLM-122B-A10B."
+  }
+}

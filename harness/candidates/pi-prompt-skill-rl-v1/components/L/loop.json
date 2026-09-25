@@ -1,0 +1,14 @@
+{
+  "implementation": "pi-default-agent-loop",
+  "toolExecution": "parallel",
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "maxTurns": 30,
+  "compaction": {
+    "mode": "inherit-pi-default"
+  },
+  "multiAgent": {
+    "enabled": false,
+    "controller": null
+  }
+}

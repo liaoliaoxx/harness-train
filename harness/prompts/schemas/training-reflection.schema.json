@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness-training.local/schema/training-reflection-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "iteration", "patterns", "discardedHypotheses", "nextPriorities"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "iteration": {"type": "integer", "minimum": 0},
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "summary", "taskIds", "component", "recurrence", "status", "remedyHistory"],
+        "properties": {
+          "id": {"type": "string"},
+          "summary": {"type": "string"},
+          "taskIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "component": {"enum": ["P", "S", "T", "W", "L", "unknown"]},
+          "recurrence": {"type": "integer", "minimum": 1},
+          "status": {"enum": ["unaddressed", "improved", "resolved", "regressed", "uncertain"]},
+          "remedyHistory": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "discardedHypotheses": {"type": "array", "items": {"type": "string"}},
+    "nextPriorities": {"type": "array", "items": {"type": "string"}}
+  }
+}
+

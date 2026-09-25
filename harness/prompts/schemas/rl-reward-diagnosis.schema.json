@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness-training.local/schema/rl-reward-diagnosis-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "parentHarnessId",
+    "summary",
+    "rewardFailures",
+    "preserveBehaviors",
+    "primaryComponent",
+    "interventionHypothesis",
+    "decision",
+    "confidence"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "parentHarnessId": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "rewardFailures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["taskId", "eventIds", "rewardTerms", "cause", "failureClass"],
+        "properties": {
+          "taskId": {"type": "string"},
+          "eventIds": {"type": "array", "items": {"type": "string"}},
+          "rewardTerms": {"type": "array", "items": {"type": "string"}},
+          "cause": {"type": "string"},
+          "failureClass": {
+            "enum": ["capability", "steering", "tool", "middleware", "loop", "environment", "evaluator_noise"]
+          }
+        }
+      }
+    },
+    "preserveBehaviors": {"type": "array", "items": {"type": "string"}},
+    "primaryComponent": {"enum": ["P", "S", "T", "W", "L", "none"]},
+    "interventionHypothesis": {"type": "string"},
+    "decision": {"enum": ["propose_patch", "no_change"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}
+

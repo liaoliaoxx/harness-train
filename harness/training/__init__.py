@@ -1,0 +1,2 @@
+"""Shared Harness training infrastructure."""
+

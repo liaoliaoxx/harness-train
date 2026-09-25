@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness-training.local/schema/rl-harness-patch-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "parentHarnessId",
+    "decision",
+    "targetComponent",
+    "hypothesis",
+    "evidenceTaskIds",
+    "operations",
+    "expectedRewardEffect",
+    "preserve",
+    "regressionRisks"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "parentHarnessId": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["patch", "no_change"]},
+    "targetComponent": {"enum": ["P", "S", "T", "W", "L", "none"]},
+    "hypothesis": {"type": "string"},
+    "evidenceTaskIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "operations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/operation"}
+    },
+    "expectedRewardEffect": {
+      "type": "object",
+      "additionalProperties": {"type": "number"}
+    },
+    "preserve": {"type": "array", "items": {"type": "string"}},
+    "regressionRisks": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "path", "expectedSha256", "content"],
+      "properties": {
+        "op": {"enum": ["write", "delete"]},
+        "path": {
+          "type": "string",
+          "description": "Path relative to the selected component root; do not include a components/<component>/ prefix.",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+        },
+        "expectedSha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decision": {"const": "patch"}}},
+      "then": {
+        "properties": {
+          "targetComponent": {"enum": ["P", "S", "T", "W", "L"]},
+          "operations": {"minItems": 1}
+        }
+      },
+      "else": {
+        "properties": {
+          "targetComponent": {"const": "none"},
+          "operations": {"maxItems": 0}
+        }
+      }
+    }
+  ]
+}

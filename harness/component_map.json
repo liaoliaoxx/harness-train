@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "piSource": {
+    "path": "pi",
+    "packageVersion": "0.85.1",
+    "revision": "source-snapshot-without-git-metadata"
+  },
+  "components": {
+    "P": {
+      "name": "prompt",
+      "definition": "System prompt, appended instructions, task wrapper, and context templates visible before or during model invocation.",
+      "piPaths": [
+        "pi/packages/coding-agent/src/core/system-prompt.ts",
+        "pi/packages/coding-agent/src/core/prompt-templates.ts",
+        "pi/packages/coding-agent/src/core/extensions/runner.ts"
+      ],
+      "piInterfaces": [
+        "BuildSystemPromptOptions.customPrompt",
+        "BuildSystemPromptOptions.appendSystemPrompt",
+        "BuildSystemPromptOptions.promptGuidelines",
+        "before_agent_start"
+      ]
+    },
+    "S": {
+      "name": "skill",
+      "definition": "Reusable procedural knowledge stored in SKILL.md and optional referenced resources.",
+      "piPaths": [
+        "pi/packages/coding-agent/src/core/skills.ts",
+        "pi/packages/agent/src/harness/skills.ts"
+      ],
+      "piInterfaces": [
+        "LoadSkillsOptions.skillPaths",
+        "resources_discover.skillPaths",
+        "AgentLane.skill"
+      ]
+    },
+    "T": {
+      "name": "tool",
+      "definition": "Tool availability, prompt descriptions, input schemas, implementations, and tool-local execution behavior.",
+      "piPaths": [
+        "pi/packages/coding-agent/src/core/tools",
+        "pi/packages/agent/src/harness/tools"
+      ],
+      "piInterfaces": [
+        "createToolDefinition",
+        "createTool",
+        "ExtensionAPI.registerTool",
+        "AgentHarnessOptions.tools",
+        "AgentHarnessOptions.activeToolNames"
+      ]
+    },
+    "W": {
+      "name": "middleware",
+      "definition": "Cross-cutting validation, retry, routing, context transformation, and pre/post tool-call policy.",
+      "piPaths": [
+        "pi/packages/coding-agent/src/core/extensions",
+        "pi/packages/agent/src/harness/hooks.ts",
+        "pi/packages/agent/src/harness/config.ts"
+      ],
+      "piInterfaces": [
+        "beforeToolCall",
+        "afterToolCall",
+        "transformContext",
+        "before_agent_start",
+        "tool_call",
+        "tool_result",
+        "AgentHarnessOptions.retry"
+      ]
+    },
+    "L": {
+      "name": "loop",
+      "definition": "Agent turn scheduling, stopping, queue behavior, context compaction, tool concurrency, and multi-agent orchestration.",
+      "piPaths": [
+        "pi/packages/agent/src/agent-loop.ts",
+        "pi/packages/agent/src/harness/runtime",
+        "pi/packages/agent/src/harness/agent-harness.ts"
+      ],
+      "piInterfaces": [
+        "AgentHarnessOptions.toolExecution",
+        "AgentHarnessOptions.steeringMode",
+        "AgentHarnessOptions.followUpMode",
+        "AgentHarnessOptions.compaction",
+        "shouldStopAfterTurn",
+        "prepareNextTurn"
+      ]
+    }
+  },
+  "ownershipRules": [
+    "Natural-language instructions always visible to the model belong to P; reusable task procedures loaded as skills belong to S.",
+    "A tool's schema and implementation belong to T; policy that blocks, rewrites, retries, validates, or routes tool calls belongs to W.",
+    "Ordering across turns, stop conditions, queue behavior, context lifecycle, and multi-agent scheduling belong to L.",
+    "Each changed file must have one primary component owner even if its behavior affects other components.",
+    "Cross-component patches are allowed only in Full-Harness experiments and must enumerate every touched component in the candidate manifest."
+  ]
+}

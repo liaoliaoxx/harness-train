@@ -1,0 +1,11 @@
+-r requirements.txt
+alfworld
+textworld==1.7.0
+PyYAML
+tqdm
+networkx
+more-itertools
+hashids
+termcolor
+prompt-toolkit
+

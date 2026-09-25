@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "spreadsheetbench-sft-only-vs-rl-only-v1",
+  "outputRoot": "outputs/harness-sft-rl",
+  "dataset": {
+    "publicRoot": "datasets/prepared/spreadsheetbench/public",
+    "assetRoot": "datasets/prepared/spreadsheetbench/assets",
+    "evaluatorCases": "datasets/evaluators/spreadsheetbench/evaluator-cases.json",
+    "evaluatorRoot": "datasets/evaluators/spreadsheetbench",
+    "splitRoot": "datasets/splits/spreadsheetbench"
+  },
+  "models": {
+    "actor": {
+      "provider": "qwen-local",
+      "model": "Qwen3.6-35B-A3B",
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "apiKey": "local"
+    },
+    "teacher": {
+      "provider": "jd-gateway",
+      "model": "GPT-5.5-joybuilder",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    },
+    "modifier": {
+      "provider": "jd-gateway",
+      "model": "GPT-5.5-joybuilder",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    }
+  },
+  "training": {
+    "batchSize": 8,
+    "iterations": 10,
+    "candidatesPerIteration": 1,
+    "maxActorTurns": 30,
+    "actorConcurrency": 5,
+    "teacherAttempts": 3,
+    "modifierAttempts": 3,
+    "allowedComponents": ["S"]
+  }
+}

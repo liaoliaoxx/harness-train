@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "policyId": "component-conditioned-search-shared",
+  "variants": {
+    "component-conditioned-search-v1": {
+      "rlReward": "accuracy_first",
+      "sftSuccessNonRegression": false,
+      "failureAwareSft": false
+    },
+    "component-conditioned-search-v2-success-first": {
+      "rlReward": "success_first_lexicographic",
+      "sftSuccessNonRegression": true,
+      "failureAwareSft": true
+    }
+  },
+  "fullHarnessComponents": ["P", "S", "T", "W", "L"],
+  "candidateGeneration": {
+    "skillOnly": "Generate the configured number of independent S candidates from the same parent.",
+    "fullHarness": "Generate at least one candidate conditioned on each of P, S, T, W, and L.",
+    "staged": "Use S-only candidates during the skill stage, then one candidate per Harness component."
+  },
+  "acceptance": {
+    "rules": {
+      "sft_only": "best child meanNed < parent meanNed",
+      "rl_only": "best child meanAccuracy > parent meanAccuracy",
+      "rl_full": "best child meanAccuracy > parent meanAccuracy",
+      "rl_skill_then_full": "best child meanAccuracy > parent meanAccuracy"
+    },
+    "changedFromV1": false
+  },
+  "evaluationProtocol": {
+    "candidateGeneration": 5,
+    "developmentPrefilterTopK": 2,
+    "onlineSelectionFolds": 5,
+    "foldRotation": "round_robin",
+    "internalHoldoutFeedback": false,
+    "parentChildPairing": "same_selection_fold"
+  },
+  "constraints": [
+    "Full-Harness means every component is explored, not that every component must be accepted.",
+    "A component-conditioned candidate may return no_change when no defensible intervention exists.",
+    "No-change candidates inherit the parent summary and cannot be accepted as an apparent stochastic improvement.",
+    "Skill-only and Full-Harness use the same number of generated candidates per iteration."
+  ]
+}

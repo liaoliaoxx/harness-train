@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "harnessId": "pi-skill-sft-v1",
+  "parentId": "pi-initial-v1",
+  "createdOn": "2026-09-14",
+  "status": "draft",
+  "baseHarness": {
+    "name": "pi",
+    "path": "pi",
+    "version": "0.85.1",
+    "revision": "source-snapshot-without-git-metadata"
+  },
+  "allowedMutations": [
+    "S"
+  ],
+  "components": {
+    "P": {
+      "path": "components/P",
+      "enabled": true
+    },
+    "S": {
+      "path": "components/S",
+      "enabled": true
+    },
+    "T": {
+      "path": "components/T",
+      "enabled": true
+    },
+    "W": {
+      "path": "components/W",
+      "enabled": true
+    },
+    "L": {
+      "path": "components/L",
+      "enabled": true
+    }
+  },
+  "componentHashes": {
+    "P": "062925ed3f931aaa20ff9a44b4b917bce41d48400b87f03fe83eaf935c0fbdbc",
+    "S": "4ed9162d0fbfb8adb91b6b10231387691fad76ea1f88215c0d9db0a1fbb7f13d",
+    "T": "dc383dd9a856522e2e6eb0d0d82040e11cd08e1c2b8aeb7f39d39c2d18e0882c",
+    "W": "5959d05292d51175e3bdc9aa94edc411b1a928a23b65ce3cadb79139220ccd96",
+    "L": "ebe45137c66759d18c36bb5b91ec951e70e6e95abef468cc2f92c9853169c9cd"
+  },
+  "contentDigest": "0f97f715ddf89e0c4c24b40f79bd9036f25d66b4bae2eeb8c56350b68feba711",
+  "notes": "Forked from pi-initial-v1. Edit only allowedMutations, then refresh hashes."
+}

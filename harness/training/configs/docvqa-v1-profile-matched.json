@@ -1,0 +1,68 @@
+{
+  "extends": "docvqa-v1-rl-full.json",
+  "experimentId": "docvqa-v1-profile-matched",
+  "outputRoot": "outputs/harness-sft-rl-v3-docvqa/profile-matched",
+  "profileMatching": {
+    "noSftPool": {
+      "sourceRoot": "outputs/harness-sft-rl-v3-docvqa/rl-full",
+      "sourceMethod": "rl_full"
+    },
+    "targets": [
+      {
+        "name": "self",
+        "sourceRoot": "outputs/harness-sft-rl-v3-docvqa/sft-self-success",
+        "sourceMethod": "sft_only"
+      },
+      {
+        "name": "uniform",
+        "sourceRoot": "outputs/harness-sft-rl-v3-docvqa/stht-uniform",
+        "sourceMethod": "uniform_sft"
+      }
+    ],
+    "maxMeanAccuracyGap": 0.05,
+    "maxProfileGap": 0.20,
+    "comparisons": [
+      {
+        "target": "self",
+        "matchedMethod": "profile_self_rl_full",
+        "sftRlRoot": "outputs/harness-sft-rl-v3-docvqa/self-sft-to-full-rl",
+        "sftRlMethod": "rl_full"
+      },
+      {
+        "target": "uniform",
+        "matchedMethod": "profile_uniform_rl_full",
+        "sftRlRoot": "outputs/harness-sft-rl-v3-docvqa/stht-uniform",
+        "sftRlMethod": "uniform_rl_full"
+      }
+    ]
+  },
+  "armInitialization": {
+    "profile_self_rl_full": {
+      "sourceMethod": "rl_full",
+      "profileMatchSelection": {
+        "path": "outputs/harness-sft-rl-v3-docvqa/profile-matched/artifacts/profile-matches.json",
+        "target": "self"
+      },
+      "destinationCandidateId": "profile-self-match-init"
+    },
+    "profile_uniform_rl_full": {
+      "sourceMethod": "rl_full",
+      "profileMatchSelection": {
+        "path": "outputs/harness-sft-rl-v3-docvqa/profile-matched/artifacts/profile-matches.json",
+        "target": "uniform"
+      },
+      "destinationCandidateId": "profile-uniform-match-init"
+    }
+  },
+  "evaluationPolicy": {
+    "methods": [
+      "profile_self_rl_full",
+      "profile_uniform_rl_full"
+    ],
+    "includeInitial": false,
+    "actorConcurrency": 5
+  },
+  "training": {
+    "searchPolicy": "docvqa-profile-matched-success-first-full-rl-v1"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "extends": "docvqa-v1-sft-correct-success-only.json",
+  "experimentId": "docvqa-v1-sft-shuffled",
+  "outputRoot": "outputs/harness-sft-rl-v3-docvqa/sft-shuffled",
+  "sftSupervision": {
+    "condition": "shuffled",
+    "positiveOnly": true,
+    "trainingExampleCount": 60,
+    "seed": 20260916
+  },
+  "learningCurvePolicy": {
+    "method": "sft_only",
+    "metric": "hardSuccessRate",
+    "thresholdQ": 0.5,
+    "thresholdFrozenBeforeDownstreamTraining": true,
+    "includeTraining": true
+  },
+  "training": {
+    "searchPolicy": "docvqa-shuffled-trace-success-first-v1"
+  }
+}

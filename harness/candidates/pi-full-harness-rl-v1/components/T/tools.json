@@ -1,0 +1,11 @@
+{
+  "activeTools": [
+    "read",
+    "bash",
+    "edit",
+    "write"
+  ],
+  "inheritBuiltInDefinitions": true,
+  "toolOverrides": {},
+  "customTools": []
+}

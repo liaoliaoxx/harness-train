@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness-training.local/schema/harness-manifest.schema.json",
+  "title": "Trainable Harness Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "harnessId",
+    "parentId",
+    "createdOn",
+    "status",
+    "baseHarness",
+    "allowedMutations",
+    "components",
+    "componentHashes",
+    "contentDigest"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "harnessId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "parentId": {"type": ["string", "null"]},
+    "createdOn": {"type": "string", "format": "date"},
+    "status": {"enum": ["draft", "evaluated", "accepted", "rejected", "frozen", "probe_only"]},
+    "baseHarness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "path", "version", "revision"],
+      "properties": {
+        "name": {"enum": ["pi", "codex", "opencode"]},
+        "path": {"type": "string"},
+        "version": {"type": "string"},
+        "revision": {"type": "string"}
+      }
+    },
+    "allowedMutations": {
+      "type": "array",
+      "items": {"enum": ["P", "S", "T", "W", "L"]},
+      "uniqueItems": true
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["P", "S", "T", "W", "L"],
+      "properties": {
+        "P": {"$ref": "#/$defs/component"},
+        "S": {"$ref": "#/$defs/component"},
+        "T": {"$ref": "#/$defs/component"},
+        "W": {"$ref": "#/$defs/component"},
+        "L": {"$ref": "#/$defs/component"}
+      }
+    },
+    "componentHashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["P", "S", "T", "W", "L"],
+      "properties": {
+        "P": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "S": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "T": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "W": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "L": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "contentDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "enabled"],
+      "properties": {
+        "path": {"type": "string"},
+        "enabled": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-09-22",
+  "pathPolicy": {
+    "publicAssetPaths": "Relative to each benchmark publicRoot.",
+    "evaluatorAssetPaths": "Relative to each benchmark evaluatorRoot.",
+    "privateData": "Evaluator roots must never be mounted into agent workspaces."
+  },
+  "benchmarks": {
+    "docvqa": {
+      "displayName": "DocVQA",
+      "source": "lmms-lab/DocVQA",
+      "preparedRoot": "datasets/prepared/docvqa",
+      "publicRoot": "datasets/prepared/docvqa/public",
+      "evaluatorRoot": "datasets/evaluators/docvqa",
+      "evaluatorCases": "datasets/evaluators/docvqa/evaluator-cases.json",
+      "splitManifest": "datasets/prepared/docvqa/split-manifests.json",
+      "lockedSplitRoot": "datasets/splits/docvqa",
+      "counts": {
+        "train": 107,
+        "validation": 53,
+        "test": 374
+      },
+      "hashes": {
+        "train": "9184381526867f1448150c189119348b25860a132eceba888fad48cfef67e98a",
+        "validation": "11d356a19d6642f5999a0b2b78001431feacaaf1db7eb8aa8991044850453165",
+        "test": "f3579bfffd90f8df02dbd74657753a5e9b0e5b1d1e8b36ffc46f681093cc4e04",
+        "evaluatorCases": "52d31143a6996a3e2ef2f246342ac2b3f6744311aeead1d2416c04845a6edfe5",
+        "splitManifest": "2d4d29373c5db30aded11e6e1176fd4ef1bb4796e3b35d63ab433a6dfc23cada"
+      },
+      "notes": "SkillOpt split over a 10% subset of the official validation split."
+    },
+    "spreadsheetbench": {
+      "displayName": "SpreadsheetBench",
+      "source": "KAKA22/SpreadsheetBench",
+      "preparedRoot": "datasets/prepared/spreadsheetbench",
+      "publicRoot": "datasets/prepared/spreadsheetbench/public",
+      "evaluatorRoot": "datasets/evaluators/spreadsheetbench",
+      "evaluatorCases": "datasets/evaluators/spreadsheetbench/evaluator-cases.json",
+      "splitManifest": "datasets/prepared/spreadsheetbench/split-manifests.json",
+      "lockedSplitRoot": "datasets/splits/spreadsheetbench",
+      "counts": {
+        "train": 80,
+        "validation": 40,
+        "test": 280
+      },
+      "hashes": {
+        "train": "36d1940f0ca4bf5a391a7777cd40d95aef7bdd455ccd42e11e2e20d305cb690f",
+        "validation": "22e8976271ec88f11c5010b5996d7bb01f956e8796f8fb0272418f23c6ad13a6",
+        "test": "9a973ca72138817dfdf46071f0c0451182ac32873b2ba31f88e89c7833ad7efd",
+        "evaluatorCases": "053f1e6a7f25021005031475ff414ca04bdc80266dda8e7e22faf21bdb3c4445",
+        "splitManifest": "8c59c0442873d24427bd16b7cbe682d73a4002eaa9dada432701b29bcecf1057"
+      },
+      "notes": "SkillOpt split over SpreadsheetBench Verified 400."
+    },
+    "evoagentbench": {
+      "displayName": "EvoAgentBench (Code Implementation)",
+      "format": "official-huggingface-release",
+      "codeRoot": "datasets/EvoAgentBench",
+      "dataRoot": "datasets/EvoAgentBench-data",
+      "codeRevision": "948a17288782d5120778da16b4cf1cad9305d8b4",
+      "dataRevision": "3ac46d860f2f89ff4000f03c9936b618d10570ad",
+      "license": "Apache-2.0",
+      "counts": {
+        "train": 182,
+        "test": 86
+      },
+      "manifestFiles": {
+        "datasets/EvoAgentBench-data/Code Implementation/task_split.json": {
+          "bytes": 3832,
+          "sha256": "695d131c1f32f9595282da3cf07800f40827b1e7fc130d8e9c91f9d85081c607"
+        }
+      },
+      "status": "requires-upstream-benchmark-data",
+      "containsPrivateAnswers": true,
+      "actorAccess": "Expose only the task prompt and public metadata; never mount dataRoot into the actor workspace.",
+      "domain": "code_implementation"
+    },
+    "alfworld": {
+      "displayName": "ALFWorld",
+      "format": "official-github-release",
+      "codeRoot": "datasets/ALFWorld",
+      "dataRoot": "datasets/ALFWorld-data",
+      "codeRevision": "aaba6870f86c5be6a08a491f32a50b906227bc3e",
+      "license": "MIT",
+      "dataVersions": {
+        "jsonPddl": "2.1.1",
+        "textworldPddl": "2.1.3"
+      },
+      "gameCounts": {
+        "train": 3553,
+        "valid_seen": 140,
+        "valid_train": 200,
+        "valid_unseen": 134
+      },
+      "archiveEntries": {
+        "json": 7302,
+        "pddl": 7080,
+        "textworld": 4027
+      },
+      "archiveFiles": {
+        "datasets/ALFWorld-data/json_2.1.1_json.zip": {
+          "bytes": 72018818,
+          "sha256": "25171f16e20ad7b048c47275c45b0babf3aa1cbab29cec97387922350a9844bc"
+        },
+        "datasets/ALFWorld-data/json_2.1.1_pddl.zip": {
+          "bytes": 34881784,
+          "sha256": "913942ebed06659ea0da2f8122512d98bc6add30d84961ca803132d8fbcad585"
+        },
+        "datasets/ALFWorld-data/json_2.1.3_tw-pddl.zip": {
+          "bytes": 36507267,
+          "sha256": "5df77ea759f2211a4106082839ddbbb790f1ba4e7d097ed732cf453f72aa36cf"
+        }
+      },
+      "logicFiles": {
+        "datasets/ALFWorld-data/logic/alfred.pddl": {
+          "bytes": 17202,
+          "sha256": "f1473041ed01da514de1f87adfd7ef0804862361f83ccf63c75e43633b0eb280"
+        },
+        "datasets/ALFWorld-data/logic/alfred.twl2": {
+          "bytes": 13263,
+          "sha256": "c5b22f0f73309a7fd7c8e5b71de42ad4803b60766ab4a51cc2feb34162be036b"
+        }
+      },
+      "textWorldReady": true,
+      "visualThorReady": false,
+      "lockedSplitRoot": "datasets/splits/alfworld",
+      "splitManifest": "datasets/splits/alfworld/split_manifest.json",
+      "experimentCounts": {
+        "final_valid_seen": 140,
+        "final_valid_unseen": 134,
+        "internal_holdout": 20,
+        "online_selection": 40,
+        "patch_development": 60
+      },
+      "status": "textworld-ready",
+      "notes": "Core text-game data is complete. The Mask R-CNN detector is optional for text-only experiments and required for visual THOR mode."
+    }
+  }
+}

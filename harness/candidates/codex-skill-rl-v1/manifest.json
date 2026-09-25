@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "harnessId": "codex-skill-rl-v1",
+  "parentId": "codex-initial-v1",
+  "createdOn": "2026-09-16",
+  "status": "draft",
+  "baseHarness": {
+    "name": "codex",
+    "path": "codex",
+    "version": "source-main",
+    "revision": "7275afc5c7fd2c01e0a3442ead09f44bad52422a"
+  },
+  "allowedMutations": [
+    "S"
+  ],
+  "components": {
+    "P": {
+      "path": "components/P",
+      "enabled": true
+    },
+    "S": {
+      "path": "components/S",
+      "enabled": true
+    },
+    "T": {
+      "path": "components/T",
+      "enabled": true
+    },
+    "W": {
+      "path": "components/W",
+      "enabled": true
+    },
+    "L": {
+      "path": "components/L",
+      "enabled": true
+    }
+  },
+  "componentHashes": {
+    "P": "bca0d28479dd2793106d542b82fe06bae30d7804a7f623369d87c19469e9102a",
+    "S": "053ddfa23f9a7a12d5d1903f56b5eccf482c1c562779b0c84778f63b77f7b155",
+    "T": "9ef38948b0c1352392a287cb3877e89aa350927f3218337694aefae4d893ac9e",
+    "W": "dc9d2488775d47eb4cfe6467e6f967e6bacd767da7a109f051a48572bcf91b7a",
+    "L": "6ea169b28a5daf710245ae792cd3db2b2ea4c0433fd87cbbfea8d1e5222e33fb"
+  },
+  "contentDigest": "d7fb1d63f7022e7ea3b0b912657095fd8ef957e1f877a41f787147545cf3906a",
+  "notes": "Forked from codex-initial-v1. Edit only allowedMutations, then refresh hashes."
+}

@@ -1,0 +1,12 @@
+{
+  "implementation": "opencode-session-provider-turn-loop",
+  "defaultAgent": "build",
+  "agents": {},
+  "subagentDepth": 1,
+  "maxSteps": null,
+  "compaction": {
+    "auto": true,
+    "prune": false
+  },
+  "configOverrides": {}
+}

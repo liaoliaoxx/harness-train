@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "harnessId": "opencode-prompt-skill-rl-v1",
+  "parentId": "opencode-initial-v1",
+  "createdOn": "2026-09-16",
+  "status": "draft",
+  "baseHarness": {
+    "name": "opencode",
+    "path": "opencode",
+    "version": "1.18.31",
+    "revision": "1364769e516289bcd805dd813c36e68391858ab9"
+  },
+  "allowedMutations": [
+    "P",
+    "S"
+  ],
+  "components": {
+    "P": {
+      "path": "components/P",
+      "enabled": true
+    },
+    "S": {
+      "path": "components/S",
+      "enabled": true
+    },
+    "T": {
+      "path": "components/T",
+      "enabled": true
+    },
+    "W": {
+      "path": "components/W",
+      "enabled": true
+    },
+    "L": {
+      "path": "components/L",
+      "enabled": true
+    }
+  },
+  "componentHashes": {
+    "P": "d3aeb057e2874602b9aedaa2f694bfb630c7d5f0df644cfb0e35a7592142c71b",
+    "S": "e95fd391544ded4b4a712107bfe924c4c94821b044cc10fe21b1e1adc3f1ac41",
+    "T": "5cd0f8de1bbe27b3b70664c5367eabe78dfd4d67c4e9404c1ef4973a5fde657b",
+    "W": "6cce4bbd277fb8653b27c19f56f9cfa2531ff3cf1e3aafeba48d4030b76d3922",
+    "L": "d7a010ecf52febbf63d87fb2e7ffc27e2dfca4bdcdcada3c8ee2eefe718587ba"
+  },
+  "contentDigest": "e1f243ffd6ac7fe551971c213c3fd40da6c0c8e6b99f6ef0d82a1de638695480",
+  "notes": "Forked from opencode-initial-v1. Edit only allowedMutations, then refresh hashes."
+}

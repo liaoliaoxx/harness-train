@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 3,
+  "experimentId": "spreadsheetbench-v3-reward-success-first",
+  "outputRoot": "outputs/harness-sft-rl-v3-reward-objectives/success-first",
+  "dataset": {
+    "publicRoot": "datasets/prepared/spreadsheetbench/public",
+    "assetRoot": "datasets/prepared/spreadsheetbench/assets",
+    "evaluatorCases": "datasets/evaluators/spreadsheetbench/evaluator-cases.json",
+    "evaluatorRoot": "datasets/evaluators/spreadsheetbench",
+    "splitRoot": "datasets/splits/spreadsheetbench"
+  },
+  "splitProtocol": {
+    "sourceSplits": [
+      "train",
+      "validation"
+    ],
+    "splitSeed": 42,
+    "patchDevelopmentCount": 60,
+    "onlineSelectionCount": 40,
+    "internalHoldoutCount": 20,
+    "selectionFoldCount": 5,
+    "selectionFoldSeed": 43
+  },
+  "models": {
+    "actor": {
+      "provider": "qwen-local",
+      "model": "Qwen3.6-35B-A3B",
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "apiKey": "local"
+    },
+    "teacher": {
+      "provider": "jd-gateway",
+      "model": "GPT-5.5-joybuilder",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    },
+    "modifier": {
+      "provider": "jd-gateway",
+      "model": "GPT-5.5-joybuilder",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    }
+  },
+  "teacherPolicy": {
+    "attempts": 5,
+    "requireEvaluatorVerifiedPositive": true,
+    "failureAwareDiagnostics": true,
+    "fallbackTeacher": null
+  },
+  "sftSupervision": {
+    "condition": "correct",
+    "seed": 20260916
+  },
+  "rewardPolicy": {
+    "rl": "success_first_lexicographic",
+    "sftSuccessNonRegression": true,
+    "recordPairedSuccessTransitions": true
+  },
+  "engineeringPolicy": {
+    "normalizeInWorkspaceAbsolutePaths": true,
+    "rejectOutsideWorkspacePaths": true,
+    "bashTimeoutSeconds": 120,
+    "bashOutputLimitBytes": 1048576,
+    "maxConsecutiveToolErrors": 3,
+    "maxRolloutWallClockSeconds": 600,
+    "actorTokenAccounting": "provider_reported_or_observable_chars_div_4",
+    "monetaryCostWithoutProviderUsage": null,
+    "freezeEveryLaunch": true,
+    "reconcileStaleLaunches": true
+  },
+  "runtime": {
+    "nodePath": "node"
+  },
+  "diagnostics": {
+    "teacherTasksPerSplit": 8,
+    "minimumTeacherSuccessAt5": 0.75,
+    "minimumNedCount": 8,
+    "requireNedBelowOne": true
+  },
+  "evaluationPolicy": {
+    "methods": [
+      "rl_full"
+    ],
+    "includeInitial": false,
+    "actorConcurrency": 5
+  },
+  "training": {
+    "batchSize": 6,
+    "iterations": 10,
+    "candidatesPerIteration": 5,
+    "prefilterTopK": 2,
+    "maxActorTurns": 30,
+    "actorConcurrency": 1,
+    "teacherConcurrency": 5,
+    "teacherAttempts": 5,
+    "modifierAttempts": 3,
+    "allowedComponents": [
+      "P",
+      "S",
+      "T",
+      "W",
+      "L"
+    ],
+    "stagedSkillIterations": 5,
+    "searchPolicy": "component-conditioned-search-v3-reward-success-first",
+    "acceptanceRule": {
+      "sft_only": "best child meanNed < parent meanNed and hardSuccessRate does not decrease",
+      "rl": "maximize (hardSuccessRate, meanAccuracy) lexicographically"
+    }
+  }
+}

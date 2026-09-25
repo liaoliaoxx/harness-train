@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness-training.local/schema/sft-trace-diagnosis-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "supervisionCondition",
+    "summary",
+    "alignmentGaps",
+    "preserveBehaviors",
+    "proposedSkillChanges",
+    "confidence"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "taskId": {"type": "string", "minLength": 1},
+    "supervisionCondition": {
+      "enum": ["correct", "shuffled", "corrupted", "no_trace", "self_contrast", "teacher_failure"]
+    },
+    "summary": {"type": "string"},
+    "alignmentGaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gapType", "studentEventIds", "teacherEventIds", "evidence", "desiredBehavior"],
+        "properties": {
+          "gapType": {
+            "enum": ["missing", "extra", "substitution", "ordering", "tool_argument", "verification", "stopping"]
+          },
+          "studentEventIds": {"type": "array", "items": {"type": "string"}},
+          "teacherEventIds": {"type": "array", "items": {"type": "string"}},
+          "evidence": {"type": "string"},
+          "desiredBehavior": {"type": "string"}
+        }
+      }
+    },
+    "preserveBehaviors": {"type": "array", "items": {"type": "string"}},
+    "proposedSkillChanges": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

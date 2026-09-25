@@ -1,0 +1,5 @@
+requests
+Pillow
+openpyxl
+pyarrow
+
