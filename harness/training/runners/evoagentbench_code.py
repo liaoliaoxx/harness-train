@@ -140,25 +140,27 @@ def runtime_env():
     return environment
 
 
-def agent_config(candidate, role, root):
-    model = MODEL_CONFIG[role]
+def agent_config(candidate, role, root, models=None):
+    model = (models or MODEL_CONFIG)[role]
     agent_path = root / "agent.json"
     config_path = root / "config.json"
     write_json(agent_path, {
         "name": "pi",
         "command": NODE_BINARY,
-        "env": {
-            "QWEN_API_KEY": os.environ.get("QWEN_API_KEY", "local"),
-            OPENAI_API_KEY_ENV: os.environ[OPENAI_API_KEY_ENV],
-        },
+        # Credentials are inherited from runtime_env, never copied to artifacts.
+        "env": {},
         "harness": {
             "project_root": str(PROJECT_ROOT),
             "candidate": str(Path(candidate).resolve()),
             "node_binary": NODE_BINARY,
             "provider": model["provider"],
             "model": model["model"],
+            **({"model_config": str(root / "pi-models.json")} if models else {}),
         },
     })
+    if models:
+        from harness.training.online_runtime import pi_config
+        write_json(root / "pi-models.json", pi_config(models))
     write_json(config_path, {
         "agent_configs": {"pi": str(agent_path)},
         "agent": "pi",
@@ -175,7 +177,7 @@ def agent_config(candidate, role, root):
     return config_path
 
 
-def run_official(candidate, task_ids, output_root, role="actor", trials=1):
+def run_official(candidate, task_ids, output_root, role="actor", trials=1, models=None):
     output_root = Path(output_root)
     output_root.mkdir(parents=True, exist_ok=True)
     global_lock_path = TABLE10_ROOT / "shared" / "pi" / ".official-evaluator.lock"
@@ -198,7 +200,7 @@ def run_official(candidate, task_ids, output_root, role="actor", trials=1):
                 for trial in range(1, trials + 1)
             )
             if not cache_complete:
-                config_path = agent_config(candidate, role, output_root / "runtime")
+                config_path = agent_config(candidate, role, output_root / "runtime", models=models)
                 command = [
                     str(PYTHON), str(RUNNER), "--config", str(config_path), "--agent", "pi",
                     "--domain", "code_implementation", "--task", ",".join(task_ids),
@@ -517,7 +519,7 @@ class Optimizer:
             "parentId": parent_manifest["harnessId"],
             "status": "draft",
             "allowedMutations": [component],
-            "notes": "EvoAgentBench Code Implementation Table 10 candidate",
+            "notes": "EvoAgentBench Code Implementation candidate",
         })
         write_json(child / "manifest.json", manifest)
         if patch["decision"] == "patch":
@@ -714,7 +716,7 @@ class Optimizer:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="EvoAgentBench Code Implementation Table 10 trainer")
+    parser = argparse.ArgumentParser(description="EvoAgentBench Code Implementation trainer")
     parser.add_argument("command", choices=("collect-teacher", "run", "status"))
     parser.add_argument("--method", choices=METHODS)
     args = parser.parse_args()

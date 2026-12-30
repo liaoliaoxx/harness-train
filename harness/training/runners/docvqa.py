@@ -378,9 +378,9 @@ class DocVQAExperiment(SpreadsheetExperiment):
             "completedAt": utc_now(),
             "rows": rows,
             "reuse": {
-                "selfSftRl": "Table 10 Self-SFT to Full-RL",
-                "uniformSftRl": "Table 10 Uniform SFT to Full-RL",
-                "noSftPool": "Table 10 Full-RL retained checkpoints",
+                "selfSftRl": "Self-SFT to Full-RL",
+                "uniformSftRl": "Uniform SFT to Full-RL",
+                "noSftPool": "Full-RL retained checkpoints",
             },
         }
         write_json(self.output_root / "artifacts" / "profile-matched-summary.json", report)

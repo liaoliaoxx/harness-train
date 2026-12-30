@@ -1,0 +1,31 @@
+{
+  "protocol": "online-v1",
+  "splitSeed": 42,
+  "seeds": [0, 1, 2],
+  "cap": 64,
+  "teacherAttempts": 5,
+  "sftCandidates": 1,
+  "rounds": 32,
+  "groupSize": 8,
+  "models": {
+    "primary": {"actor": "Qwen3.6-35B-A3B", "teacher": "gpt-5.5"},
+    "transfer": {"actor": "Qwen3.6-9B", "teacher": "Qwen3.5-122B-A10B"},
+    "modifier": "gpt-5.5"
+  },
+  "settings": {
+    "sheet-pi": ["spreadsheetbench", "pi", "primary"],
+    "doc-pi": ["docvqa", "pi", "primary"],
+    "code-pi": ["evoagentbench", "pi", "primary"],
+    "alf-pi": ["alfworld", "pi", "primary"],
+    "sheet-codex": ["spreadsheetbench", "codex", "primary"],
+    "sheet-pi-9b": ["spreadsheetbench", "pi", "transfer"],
+    "sheet-codex-9b": ["spreadsheetbench", "codex", "transfer"],
+    "doc-pi-9b": ["docvqa", "pi", "transfer"]
+  },
+  "counts": {
+    "spreadsheetbench": [60, 40, 280],
+    "docvqa": [107, 53, 374],
+    "evoagentbench": [60, 40, 86],
+    "alfworld": [60, 40, 274]
+  }
+}

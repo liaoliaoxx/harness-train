@@ -276,12 +276,12 @@ def stage_workspace(workspace, base_url):
     write_json(workspace / ".alfworld_endpoint.json", {"baseUrl": base_url})
 
 
-def prepare_pi_runtime(candidate, output_dir):
-    plan = materialize(candidate)
+def prepare_pi_runtime(candidate, output_dir, model_config=MODEL_CONFIG):
+    plan = materialize(candidate, candidates_root=Path(candidate).parent)
     runtime = plan["codingAgentSession"]
     agent_dir = output_dir / "pi-agent"
     agent_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(MODEL_CONFIG, agent_dir / "models.json")
+    shutil.copy2(model_config, agent_dir / "models.json")
     settings = read_json(SETTINGS_CONFIG)
     harness = plan.get("agentHarness") or {}
     retry = harness.get("retry") or {}
@@ -306,7 +306,10 @@ def prepare_pi_runtime(candidate, output_dir):
 
 
 def run_pi(candidate, workspace, output_dir, prompt, model, timeout_seconds):
-    plan, runtime, agent_dir, loop_guard = prepare_pi_runtime(candidate, output_dir)
+    plan, runtime, agent_dir, loop_guard = prepare_pi_runtime(
+        candidate, output_dir, model.get("piModelsPath", MODEL_CONFIG)
+    )
+    node = Path(model.get("nodeBinary", DEFAULT_NODE))
     events_path = output_dir / "events.jsonl"
     stderr_path = output_dir / "stderr.log"
     resources = runtime.get("resourceLoader") or {}
@@ -315,7 +318,7 @@ def run_pi(candidate, workspace, output_dir, prompt, model, timeout_seconds):
     if not set(tools).issubset(allowed_tools):
         raise ValueError("candidate requested unsupported Pi tools: {}".format(sorted(set(tools) - allowed_tools)))
     command = [
-        str(DEFAULT_NODE), str(PI_CLI), "--mode", "json", "--provider", model["provider"],
+        str(node), str(PI_CLI), "--mode", "json", "--provider", model["provider"],
         "--model", model["model"], "--thinking", "off", "--tools", ",".join(tools),
         "--no-extensions", "--no-skills", "--no-prompt-templates", "--no-context-files",
         "--no-session", "--approve", "--extension", str(WORKSPACE_GUARD),
@@ -334,7 +337,7 @@ def run_pi(candidate, workspace, output_dir, prompt, model, timeout_seconds):
     write_json(output_dir / "command.json", {"argv": command[:-1] + ["<stored in prompt.txt>"]})
     environment = dict(os.environ)
     environment["PI_CODING_AGENT_DIR"] = str(agent_dir)
-    environment["PATH"] = "/opt/conda/bin:{}:{}".format(DEFAULT_NODE.parent, environment.get("PATH", ""))
+    environment["PATH"] = "/opt/conda/bin:{}:{}".format(node.parent, environment.get("PATH", ""))
     with events_path.open("w", encoding="utf-8") as stdout, stderr_path.open("w", encoding="utf-8") as stderr:
         try:
             completed = subprocess.run(

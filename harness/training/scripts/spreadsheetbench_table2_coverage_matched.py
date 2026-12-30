@@ -62,7 +62,7 @@ def prepare_configs():
     base = read_json(BASE_CONFIG)
     task_manifest = read_json(TASK_IDS_PATH)
     if len(task_manifest["taskIds"]) != 14:
-        raise ValueError("Table 2 coverage manifest must contain exactly 14 tasks")
+        raise ValueError("Coverage manifest must contain exactly 14 tasks")
     generated = []
     for name, supervision in VARIANTS.items():
         config = copy.deepcopy(base)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Table 2 coverage-matched patch-development tasks. These 14 tasks have paired self-success/self-failure evidence and an evaluator-verified GPT teacher success.",
+  "description": "Coverage-matched patch-development tasks. These 14 tasks have paired self-success/self-failure evidence and an evaluator-verified GPT teacher success.",
   "excludedFromSelfContrast16": {
     "43436": "GPT teacher had no verified success in the frozen five attempts",
     "56786": "GPT teacher had no verified success in the frozen five attempts"

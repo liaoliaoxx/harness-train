@@ -99,7 +99,7 @@ def reward_key(summary):
 class Optimizer:
     def __init__(self, config_path, harness, method):
         if method not in METHODS:
-            raise ValueError("unknown Table 10 method: {}".format(method))
+            raise ValueError("unknown method: {}".format(method))
         self.pipeline = Pipeline(config_path)
         self.config = self.pipeline.config
         self.harness = harness
@@ -449,7 +449,7 @@ class Optimizer:
                 candidate_root=self.candidate_root,
                 child_id=child_id,
                 status="training_candidate",
-                notes="ALFWorld Table 10 {} {} candidate.".format(self.method, phase),
+                notes="ALFWorld {} {} candidate.".format(self.method, phase),
             )
             children.append((child, component, patch))
 
@@ -582,7 +582,7 @@ class Optimizer:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Checkpointed ALFWorld Table 10 optimizer")
+    parser = argparse.ArgumentParser(description="Checkpointed ALFWorld optimizer")
     parser.add_argument("command", choices=("run", "status"))
     parser.add_argument("--config", default=str(DEFAULT_CONFIG))
     parser.add_argument("--harness", choices=tuple(base.HARNESSES), required=True)

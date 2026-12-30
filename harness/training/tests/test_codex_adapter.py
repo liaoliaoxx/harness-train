@@ -26,7 +26,7 @@ class CodexAdapterTest(unittest.TestCase):
 
     def test_prepare_runtime_isolates_home_and_copies_skill(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             local_runtime = root / "local-runtime"
             source_home = root / "source-codex"
             source_home.mkdir()

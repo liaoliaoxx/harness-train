@@ -147,3 +147,26 @@ def select_teacher_tasks(probe_records, teacher_records, budget, selector, seed)
             for task_id in selected_ids
         ],
     }
+
+
+def select_initial_tasks(outcomes, selector, seed, cap=64, distances=None):
+    if cap < 0 or any(s not in (0, 1) for s in outcomes.values()):
+        raise ValueError("expected a nonnegative cap and binary H0 outcomes")
+    failures = [x for x, s in outcomes.items() if not s]
+    successes = [x for x, s in outcomes.items() if s]
+    k = min(cap, len(failures))
+    if selector == "self":
+        return successes
+    if selector == "all-task":
+        return list(outcomes)
+    if selector == "high-ned":
+        if distances is None or set(distances) != set(outcomes):
+            raise ValueError("High-NED requires a reference for every D1 task")
+        chosen = set(sorted(outcomes, key=distances.get, reverse=True)[:k])
+    else:
+        pool = {"stht": failures, "uniform": list(outcomes),
+                "success-targeted": successes}[selector]
+        if len(pool) < k:
+            raise ValueError("insufficient successes for count-matched selector")
+        chosen = set(random.Random(seed).sample(pool, k))
+    return [x for x in outcomes if x in chosen]

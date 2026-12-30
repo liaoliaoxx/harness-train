@@ -12,7 +12,7 @@ CANDIDATE = PROJECT_ROOT / "harness" / "candidates" / "pi-initial-v1"
 class PiAdapterTest(unittest.TestCase):
     def test_run_candidate_copies_skills_inside_workspace(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             workspace = root / "workspace"
             workspace.mkdir()
             result = run_candidate(

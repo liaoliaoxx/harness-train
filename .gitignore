@@ -38,3 +38,4 @@ core.*
 *.xls
 *.parquet
 *.jsonl
+!harness/semantic_actions/core.py

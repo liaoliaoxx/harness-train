@@ -139,7 +139,7 @@ JOBS = [
         "docvqa-v1-sft-correct-success-only.json", "evaluate-sft-learning-curve",
         OUTPUT_ROOT / "sft-correct-success-only",
         lambda: artifact(OUTPUT_ROOT / "sft-correct-success-only" / "runs" / "sft_only" / "learning-curve-summary.json"),
-        (CORRECT, TEACHERS), "Table 10 Correct Teacher SFT",
+        (CORRECT, TEACHERS), "Correct Teacher SFT",
     ),
     Job(
         "fig1-shuffled-train", "docvqa_fig1_shuffled_train",
@@ -178,7 +178,7 @@ JOBS = [
         "table7-profile-match", "docvqa_table7_profile_match",
         "docvqa-v1-profile-matched.json", "profile-match", OUTPUT_ROOT / "profile-matched",
         PROFILE_REPORT, (FULL_RL, SELF_SFT, UNIFORM_SFT),
-        "Table 10 Full-RL pool + Self/Uniform SFT endpoints",
+        "Full-RL pool + Self/Uniform SFT endpoints",
     ),
     Job(
         "table7-self-match-rl", "docvqa_table7_self_match_rl",
@@ -208,13 +208,13 @@ JOBS = [
         "table7-self-sft-curve", "docvqa_table7_self_sft_curve",
         "docvqa-v1-self-sft-to-full-rl.json", "evaluate-rl-learning-curve", OUTPUT_ROOT / "self-sft-to-full-rl",
         lambda: artifact(OUTPUT_ROOT / "self-sft-to-full-rl" / "runs" / "rl_full" / "reward-learning-curve-summary.json"),
-        (SELF_SFT_RL,), "Table 10 Self-SFT to Full-RL",
+        (SELF_SFT_RL,), "Self-SFT to Full-RL",
     ),
     Job(
         "table7-uniform-sft-curve", "docvqa_table7_uniform_sft_curve",
         "docvqa-v1-stht-uniform.json", "evaluate-rl-learning-curve", OUTPUT_ROOT / "stht-uniform",
         lambda: artifact(OUTPUT_ROOT / "stht-uniform" / "runs" / "uniform_rl_full" / "reward-learning-curve-summary.json"),
-        (UNIFORM_RL,), "Table 10 Uniform SFT to Full-RL",
+        (UNIFORM_RL,), "Uniform SFT to Full-RL",
     ),
     Job(
         "table7-summary", "docvqa_table7_summary",
@@ -285,7 +285,7 @@ def watch_table10():
         for job in launch_ready(jobs):
             print("launched {} in tmux {}".format(job.name, job.session), flush=True)
         if all(job_status(job) == "complete" for job in jobs):
-            print("all DocVQA+Pi Table 10 jobs complete", flush=True)
+            print("all DocVQA+Pi jobs complete", flush=True)
             return
         time.sleep(60)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EvoAgentBench Code Implementation evaluation and Table 10 scheduler."""
+"""EvoAgentBench Code Implementation evaluation and scheduler."""
 
 import argparse
 import hashlib

@@ -396,7 +396,7 @@ class Table10Scheduler:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Resumable ALFWorld Table 10 scheduler")
+    parser = argparse.ArgumentParser(description="Resumable ALFWorld scheduler")
     parser.add_argument(
         "command", choices=("status", "run-ready", "watch", "materialize-self", "collect-correct")
     )
